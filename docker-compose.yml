@@ -1,0 +1,12 @@
+services:
+  mock-payment:
+    build: .
+    image: mock-payment:latest
+    container_name: mock-payment
+    # STRIPE_SECRET_KEY is read from .env at runtime; it is never baked into the image
+    env_file: .env
+    environment:
+      PORT: 3000
+    ports:
+      - "${HOST_PORT:-3000}:3000"
+    restart: unless-stopped
